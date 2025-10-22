@@ -1,0 +1,19 @@
+name: Visual scan (Percy + Cypress)
+
+on: [push, pull_request]
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: npm ci
+      - name: Run visual tests with Percy
+        env:
+          PERCY_TOKEN: web_4662360564f0661ac6131ebf9aa25a32bacf371bb5c5f994d3902053928209fd
+        run: npx percy exec -- npx cypress run
